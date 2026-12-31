@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZYNQORA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090711;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;
+ border-bottom:1px solid #292039;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{
+ font-size:24px;
+ font-weight:bold;
+ color:#b66cff;
+}
+main{
+ max-width:750px;
+ margin:55px auto;
+ padding:20px;
+ text-align:center;
+}
+h1{font-size:38px}
+h1 span{color:#a855f7}
+.subtitle{color:#aaa}
+.chat{
+ margin-top:35px;
+ background:#151020;
+ border:1px solid #392454;
+ border-radius:16px;
+ padding:15px;
+}
+select,textarea{
+ width:100%;
+ background:#21172e;
+ color:white;
+ border:1px solid #58347a;
+ border-radius:10px;
+ padding:13px;
+ margin:8px 0;
+ font-size:16px;
+}
+textarea{height:100px;resize:vertical}
+button{
+ background:linear-gradient(90deg,#7c3aed,#c026d3);
+ color:white;
+ border:0;
+ padding:14px 25px;
+ border-radius:10px;
+ font-size:16px;
+ cursor:pointer;
+ width:100%;
+}
+#reply{
+ margin-top:20px;
+ padding:15px;
+ border-radius:10px;
+ background:#21172e;
+ color:#ddd;
+ text-align:left;
+ min-height:50px;
+}
+footer{color:#777;margin-top:45px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦ ZYNQORA AI</div>
+ <div>AI PLATFORM</div>
+</header>
+
+<main>
+ <h1>Welcome to <span>ZYNQORA AI</span></h1>
+ <p class="subtitle">Your intelligent AI assistant for everyone.</p>
+
+ <div class="chat">
+  <h2>Ask Anything ✨</h2>
+  <select id="language">
+   <option>English</option>
+   <option>Hindi</option>
+   <option>Kannada</option>
+   <option>Spanish</option>
+   <option>French</option>
+   <option>Arabic</option>
+   <option>All Languages</option>
+  </select>
+
+  <textarea id="question" placeholder="Ask me anything..."></textarea>
+  <button onclick="sendMessage()">Send Message ➤</button>
+  <div id="reply">Your AI response will appear here.</div>
+ </div>
+ <footer>© 2026 ZYNQORA AI. All rights reserved.</footer>
+</main>
+
+<script>
+function sendMessage(){
+ const q=document.getElementById("question").value.trim();
+ const lang=document.getElementById("language").value;
+ const reply=document.getElementById("reply");
+
+ if(!q){
+  reply.innerText="Please type a message first.";
+  return;
+ }
+
+ reply.innerText="Your message: "+q+
+ "\nLanguage: "+lang+
+ "\n\nAI connection is not configured yet. A secure backend is needed to activate AI replies.";
+}
+</script>
+</body>
+</html>
